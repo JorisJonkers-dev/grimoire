@@ -68,7 +68,7 @@ jobs:
       - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
         with:
           install_args: node pnpm task
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@b14d5e031f1abd5bec45e50c898e9e73f3ffc534 # v0.50.4
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@03112a3764e49ff73ceaf13ae542ed1dbb6bc14d # v0.51.1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
