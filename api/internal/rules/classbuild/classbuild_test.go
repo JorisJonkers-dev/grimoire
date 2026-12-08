@@ -247,6 +247,21 @@ func TestDesignsAtTheirLimits(t *testing.T) {
 	}
 }
 
+func TestTheLowerLimitsBuildToo(t *testing.T) {
+	t.Parallel()
+	d := lamplighter()
+	d.Skills, d.SubclassLevel, d.Features[0].Level = 1, 1, 20
+	if err := classbuild.Check(d, lists); err != nil {
+		t.Fatal(err)
+	}
+	r := runeweaver()
+	r.Casting.MaxSpell = make([]int, 20)
+	r.Casting.MaxSpell[19] = 1
+	if err := classbuild.Check(r, lists); err != nil {
+		t.Fatalf("a first-level spell by level 20: %v", err)
+	}
+}
+
 func fill(rows [][]int) {
 	for i := range rows {
 		rows[i] = make([]int, 9)

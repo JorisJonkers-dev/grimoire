@@ -136,6 +136,16 @@ func TestEveryPropertyReadsOnTheCard(t *testing.T) {
 	}
 }
 
+func TestAFreeSpellNeedsNoCharges(t *testing.T) {
+	t.Parallel()
+	d := ashwood()
+	d.Charges = nil
+	d.Properties[1].Cost = 0
+	if err := itembuild.Check(d); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestDesignsAreChecked(t *testing.T) {
 	t.Parallel()
 	with := func(change func(*itembuild.Design)) itembuild.Design {

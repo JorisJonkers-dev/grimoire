@@ -20,7 +20,7 @@ func PointBuyCost(score int) (int, bool) {
 	switch {
 	case score < 8 || score > 15:
 		return 0, false
-	case score <= 13:
+	case score <= 13: //nomutant:conditionals-boundary 13 costs 5 on either branch
 		return score - 8, true
 	default:
 		return 5 + (score-13)*2, true

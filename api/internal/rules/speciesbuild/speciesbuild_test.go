@@ -128,3 +128,12 @@ func TestSpeciesDesignsThatDoNotBuild(t *testing.T) {
 		t.Fatal("three sizes build")
 	}
 }
+
+func TestALineageMayTakeTwoThousandCharacters(t *testing.T) {
+	t.Parallel()
+	d := marshkin()
+	d.Lineages[0].Text = strings.Repeat("x", 2000)
+	if err := speciesbuild.Check(d); err != nil {
+		t.Fatal(err)
+	}
+}

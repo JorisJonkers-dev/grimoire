@@ -175,3 +175,12 @@ func TestFeatsAndBackgroundsThatDoNotBuild(t *testing.T) {
 		t.Fatal("1001 GP builds")
 	}
 }
+
+func TestABackgroundMayOfferNoGold(t *testing.T) {
+	t.Parallel()
+	b := bogwarden()
+	b.Gold = 0
+	if err := featbuild.CheckBackground(b); err != nil {
+		t.Fatal(err)
+	}
+}
