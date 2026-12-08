@@ -8,9 +8,9 @@ import (
 	"net/url"
 	"strings"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/ogenerrors"
@@ -2191,7 +2191,7 @@ func (c *Client) sendAcceptFriendRequest(ctx context.Context, params AcceptFrien
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RequestId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -2444,7 +2444,7 @@ func (c *Client) sendAdjustTrack(ctx context.Context, request *TrackAdjustment, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -2466,7 +2466,7 @@ func (c *Client) sendAdjustTrack(ctx context.Context, request *TrackAdjustment, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.TrackId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -2604,7 +2604,7 @@ func (c *Client) sendApproveRetrain(ctx context.Context, params ApproveRetrainPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -2626,7 +2626,7 @@ func (c *Client) sendApproveRetrain(ctx context.Context, params ApproveRetrainPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RetrainId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -2877,7 +2877,7 @@ func (c *Client) sendCalibrateMap(ctx context.Context, request *MapCalibration, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -2899,7 +2899,7 @@ func (c *Client) sendCalibrateMap(ctx context.Context, request *MapCalibration, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MapId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3037,7 +3037,7 @@ func (c *Client) sendCancelFriendRequest(ctx context.Context, params CancelFrien
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RequestId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3172,7 +3172,7 @@ func (c *Client) sendCastRitual(ctx context.Context, request *SpellChoice, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3194,7 +3194,7 @@ func (c *Client) sendCastRitual(ctx context.Context, request *SpellChoice, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3448,7 +3448,7 @@ func (c *Client) sendClearDiceSetImage(ctx context.Context, params ClearDiceSetI
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3583,7 +3583,7 @@ func (c *Client) sendClearTokenIcon(ctx context.Context, params ClearTokenIconPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3605,7 +3605,7 @@ func (c *Client) sendClearTokenIcon(ctx context.Context, params ClearTokenIconPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3876,7 +3876,7 @@ func (c *Client) sendCopyDiceSet(ctx context.Context, params CopyDiceSetParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -4012,7 +4012,7 @@ func (c *Client) sendCopySpell(ctx context.Context, request *SpellChoice, params
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -4034,7 +4034,7 @@ func (c *Client) sendCopySpell(ctx context.Context, request *SpellChoice, params
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -4522,7 +4522,7 @@ func (c *Client) sendCreateCharacter(ctx context.Context, request *CharacterBuil
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -4661,7 +4661,7 @@ func (c *Client) sendCreateCompanion(ctx context.Context, request *CompanionInpu
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -4915,7 +4915,7 @@ func (c *Client) sendCreateEncounterPool(ctx context.Context, request *Encounter
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5053,7 +5053,7 @@ func (c *Client) sendCreateEncounterTable(ctx context.Context, request *Encounte
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5192,7 +5192,7 @@ func (c *Client) sendCreateFaction(ctx context.Context, request *FactionInput, p
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5330,7 +5330,7 @@ func (c *Client) sendCreateInvite(ctx context.Context, params CreateInviteParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5697,7 +5697,7 @@ func (c *Client) sendCreateLootTable(ctx context.Context, request *LootTableInpu
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5836,7 +5836,7 @@ func (c *Client) sendCreateLore(ctx context.Context, request *LoreInput, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5974,7 +5974,7 @@ func (c *Client) sendCreateNpc(ctx context.Context, request *NpcInput, params Cr
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6195,7 +6195,7 @@ func (c *Client) sendCreateProposal(ctx context.Context, request *ProposalInput,
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6450,7 +6450,7 @@ func (c *Client) sendCreateQuest(ctx context.Context, request *QuestInput, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6589,7 +6589,7 @@ func (c *Client) sendCreateRecipe(ctx context.Context, request *RecipeInput, par
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6727,7 +6727,7 @@ func (c *Client) sendCreateRoll(ctx context.Context, request *RollCreate, params
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6867,7 +6867,7 @@ func (c *Client) sendCreateRuleHook(ctx context.Context, request *RuleHookInput,
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7005,7 +7005,7 @@ func (c *Client) sendCreateSettlement(ctx context.Context, request *SettlementIn
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7143,7 +7143,7 @@ func (c *Client) sendCreateShop(ctx context.Context, request *ShopInput, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7283,7 +7283,7 @@ func (c *Client) sendCreateTrack(ctx context.Context, request *TrackInput, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7421,7 +7421,7 @@ func (c *Client) sendCreateVehicle(ctx context.Context, request *VehicleInput, p
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7560,7 +7560,7 @@ func (c *Client) sendDamageVehicle(ctx context.Context, request *VehicleBlow, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7582,7 +7582,7 @@ func (c *Client) sendDamageVehicle(ctx context.Context, request *VehicleBlow, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.VehicleId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7722,7 +7722,7 @@ func (c *Client) sendDecideStandingChange(ctx context.Context, request *Standing
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7744,7 +7744,7 @@ func (c *Client) sendDecideStandingChange(ctx context.Context, request *Standing
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ChangeId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7882,7 +7882,7 @@ func (c *Client) sendDeclineFriendRequest(ctx context.Context, request *FriendRe
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RequestId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8020,7 +8020,7 @@ func (c *Client) sendDeclineRetrain(ctx context.Context, params DeclineRetrainPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8042,7 +8042,7 @@ func (c *Client) sendDeclineRetrain(ctx context.Context, params DeclineRetrainPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RetrainId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8177,7 +8177,7 @@ func (c *Client) sendDeleteCharacter(ctx context.Context, params DeleteCharacter
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8199,7 +8199,7 @@ func (c *Client) sendDeleteCharacter(ctx context.Context, params DeleteCharacter
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8334,7 +8334,7 @@ func (c *Client) sendDeleteCompanion(ctx context.Context, params DeleteCompanion
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8356,7 +8356,7 @@ func (c *Client) sendDeleteCompanion(ctx context.Context, params DeleteCompanion
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CompanionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8490,7 +8490,7 @@ func (c *Client) sendDeleteDiceSet(ctx context.Context, params DeleteDiceSetPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8624,7 +8624,7 @@ func (c *Client) sendDeleteEncounterPool(ctx context.Context, params DeleteEncou
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8646,7 +8646,7 @@ func (c *Client) sendDeleteEncounterPool(ctx context.Context, params DeleteEncou
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.PoolId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8780,7 +8780,7 @@ func (c *Client) sendDeleteEncounterTable(ctx context.Context, params DeleteEnco
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8802,7 +8802,7 @@ func (c *Client) sendDeleteEncounterTable(ctx context.Context, params DeleteEnco
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.TableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8936,7 +8936,7 @@ func (c *Client) sendDeleteFaction(ctx context.Context, params DeleteFactionPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8958,7 +8958,7 @@ func (c *Client) sendDeleteFaction(ctx context.Context, params DeleteFactionPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.FactionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9092,7 +9092,7 @@ func (c *Client) sendDeleteLootTable(ctx context.Context, params DeleteLootTable
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9114,7 +9114,7 @@ func (c *Client) sendDeleteLootTable(ctx context.Context, params DeleteLootTable
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.LootTableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9248,7 +9248,7 @@ func (c *Client) sendDeleteLore(ctx context.Context, params DeleteLoreParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9270,7 +9270,7 @@ func (c *Client) sendDeleteLore(ctx context.Context, params DeleteLoreParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.LoreId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9404,7 +9404,7 @@ func (c *Client) sendDeleteNpc(ctx context.Context, params DeleteNpcParams) (res
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9426,7 +9426,7 @@ func (c *Client) sendDeleteNpc(ctx context.Context, params DeleteNpcParams) (res
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NpcId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9560,7 +9560,7 @@ func (c *Client) sendDeletePushSubscription(ctx context.Context, params DeletePu
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SubscriptionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9694,7 +9694,7 @@ func (c *Client) sendDeleteQuest(ctx context.Context, params DeleteQuestParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9716,7 +9716,7 @@ func (c *Client) sendDeleteQuest(ctx context.Context, params DeleteQuestParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.QuestId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9850,7 +9850,7 @@ func (c *Client) sendDeleteRecipe(ctx context.Context, params DeleteRecipeParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9872,7 +9872,7 @@ func (c *Client) sendDeleteRecipe(ctx context.Context, params DeleteRecipeParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RecipeId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10006,7 +10006,7 @@ func (c *Client) sendDeleteRuleHook(ctx context.Context, params DeleteRuleHookPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10028,7 +10028,7 @@ func (c *Client) sendDeleteRuleHook(ctx context.Context, params DeleteRuleHookPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.HookId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10162,7 +10162,7 @@ func (c *Client) sendDeleteSettlement(ctx context.Context, params DeleteSettleme
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10184,7 +10184,7 @@ func (c *Client) sendDeleteSettlement(ctx context.Context, params DeleteSettleme
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SettlementId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10318,7 +10318,7 @@ func (c *Client) sendDeleteShop(ctx context.Context, params DeleteShopParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10340,7 +10340,7 @@ func (c *Client) sendDeleteShop(ctx context.Context, params DeleteShopParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ShopId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10474,7 +10474,7 @@ func (c *Client) sendDeleteTrack(ctx context.Context, params DeleteTrackParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10496,7 +10496,7 @@ func (c *Client) sendDeleteTrack(ctx context.Context, params DeleteTrackParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.TrackId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10630,7 +10630,7 @@ func (c *Client) sendDeleteVehicle(ctx context.Context, params DeleteVehiclePara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10652,7 +10652,7 @@ func (c *Client) sendDeleteVehicle(ctx context.Context, params DeleteVehiclePara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.VehicleId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10786,7 +10786,7 @@ func (c *Client) sendDiffNpcRevisions(ctx context.Context, params DiffNpcRevisio
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -10808,7 +10808,7 @@ func (c *Client) sendDiffNpcRevisions(ctx context.Context, params DiffNpcRevisio
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NpcId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -11091,7 +11091,7 @@ func (c *Client) sendDiscardCharacterDraft(ctx context.Context, params DiscardCh
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -11343,7 +11343,7 @@ func (c *Client) sendEditDiceSet(ctx context.Context, request *DiceSetChange, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -11480,7 +11480,7 @@ func (c *Client) sendEditReleaseNote(ctx context.Context, request *ReleaseNoteCh
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NoteId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -11617,7 +11617,7 @@ func (c *Client) sendEndSession(ctx context.Context, params EndSessionParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -11639,7 +11639,7 @@ func (c *Client) sendEndSession(ctx context.Context, params EndSessionParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SessionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -11781,7 +11781,7 @@ func (c *Client) sendExportLibrary(ctx context.Context, params ExportLibraryPara
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.CollectionId.Get(); ok {
 				if unwrapped := uuid.UUID(val); true {
-					return e.EncodeValue(conv.UUIDToString(unwrapped))
+					return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 				}
 				return nil
 			}
@@ -11801,7 +11801,7 @@ func (c *Client) sendExportLibrary(ctx context.Context, params ExportLibraryPara
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.EntryId.Get(); ok {
 				if unwrapped := uuid.UUID(val); true {
-					return e.EncodeValue(conv.UUIDToString(unwrapped))
+					return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 				}
 				return nil
 			}
@@ -12263,7 +12263,7 @@ func (c *Client) sendGetActionBars(ctx context.Context, params GetActionBarsPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -12398,7 +12398,7 @@ func (c *Client) sendGetActionLog(ctx context.Context, params GetActionLogParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -12554,7 +12554,7 @@ func (c *Client) sendGetAdminAccount(ctx context.Context, params GetAdminAccount
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccountId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -12785,7 +12785,7 @@ func (c *Client) sendGetBackgroundBuild(ctx context.Context, params GetBackgroun
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -12940,7 +12940,7 @@ func (c *Client) sendGetBuilderOptions(ctx context.Context, params GetBuilderOpt
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.CampaignId.Get(); ok {
 				if unwrapped := uuid.UUID(val); true {
-					return e.EncodeValue(conv.UUIDToString(unwrapped))
+					return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 				}
 				return nil
 			}
@@ -13088,7 +13088,7 @@ func (c *Client) sendGetCampaign(ctx context.Context, params GetCampaignParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -13222,7 +13222,7 @@ func (c *Client) sendGetCharacter(ctx context.Context, params GetCharacterParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -13244,7 +13244,7 @@ func (c *Client) sendGetCharacter(ctx context.Context, params GetCharacterParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -13379,7 +13379,7 @@ func (c *Client) sendGetCharacterDraft(ctx context.Context, params GetCharacterD
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -13515,7 +13515,7 @@ func (c *Client) sendGetClassBuild(ctx context.Context, params GetClassBuildPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -13754,7 +13754,7 @@ func (c *Client) sendGetConditionBuild(ctx context.Context, params GetConditionB
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -14006,7 +14006,7 @@ func (c *Client) sendGetDiceSetImage(ctx context.Context, params GetDiceSetImage
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -14046,6 +14046,20 @@ func (c *Client) sendGetDiceSetImage(ctx context.Context, params GetDiceSetImage
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -14163,7 +14177,7 @@ func (c *Client) sendGetDowntime(ctx context.Context, params GetDowntimeParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -14456,7 +14470,7 @@ func (c *Client) sendGetFeatBuild(ctx context.Context, params GetFeatBuildParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -14670,7 +14684,7 @@ func (c *Client) sendGetInventory(ctx context.Context, params GetInventoryParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -14692,7 +14706,7 @@ func (c *Client) sendGetInventory(ctx context.Context, params GetInventoryParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -14828,7 +14842,7 @@ func (c *Client) sendGetItemBuild(ctx context.Context, params GetItemBuildParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -14965,7 +14979,7 @@ func (c *Client) sendGetJournal(ctx context.Context, params GetJournalParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -15100,7 +15114,7 @@ func (c *Client) sendGetLibraryEntry(ctx context.Context, params GetLibraryEntry
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -15234,7 +15248,7 @@ func (c *Client) sendGetMap(ctx context.Context, params GetMapParams) (res GetMa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -15256,7 +15270,7 @@ func (c *Client) sendGetMap(ctx context.Context, params GetMapParams) (res GetMa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MapId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -15391,7 +15405,7 @@ func (c *Client) sendGetMapImage(ctx context.Context, params GetMapImageParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -15413,7 +15427,7 @@ func (c *Client) sendGetMapImage(ctx context.Context, params GetMapImageParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MapId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -15453,6 +15467,20 @@ func (c *Client) sendGetMapImage(ctx context.Context, params GetMapImageParams) 
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -15682,7 +15710,7 @@ func (c *Client) sendGetMonsterBuild(ctx context.Context, params GetMonsterBuild
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -15816,7 +15844,7 @@ func (c *Client) sendGetMyCharacter(ctx context.Context, params GetMyCharacterPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16063,7 +16091,7 @@ func (c *Client) sendGetNpc(ctx context.Context, params GetNpcParams) (res GetNp
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16085,7 +16113,7 @@ func (c *Client) sendGetNpc(ctx context.Context, params GetNpcParams) (res GetNp
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NpcId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16219,7 +16247,7 @@ func (c *Client) sendGetPortrait(ctx context.Context, params GetPortraitParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16241,7 +16269,7 @@ func (c *Client) sendGetPortrait(ctx context.Context, params GetPortraitParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16260,6 +16288,20 @@ func (c *Client) sendGetPortrait(ctx context.Context, params GetPortraitParams) 
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -16377,7 +16419,7 @@ func (c *Client) sendGetProposal(ctx context.Context, params GetProposalParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16399,7 +16441,7 @@ func (c *Client) sendGetProposal(ctx context.Context, params GetProposalParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ProposalId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16727,7 +16769,7 @@ func (c *Client) sendGetRoll(ctx context.Context, params GetRollParams) (res Get
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16749,7 +16791,7 @@ func (c *Client) sendGetRoll(ctx context.Context, params GetRollParams) (res Get
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RollId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -16883,7 +16925,7 @@ func (c *Client) sendGetRollTableBuild(ctx context.Context, params GetRollTableB
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17017,7 +17059,7 @@ func (c *Client) sendGetSession(ctx context.Context, params GetSessionParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17039,7 +17081,7 @@ func (c *Client) sendGetSession(ctx context.Context, params GetSessionParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SessionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17173,7 +17215,7 @@ func (c *Client) sendGetSessionLog(ctx context.Context, params GetSessionLogPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17195,7 +17237,7 @@ func (c *Client) sendGetSessionLog(ctx context.Context, params GetSessionLogPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SessionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17351,7 +17393,7 @@ func (c *Client) sendGetSessionView(ctx context.Context, params GetSessionViewPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17373,7 +17415,7 @@ func (c *Client) sendGetSessionView(ctx context.Context, params GetSessionViewPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SessionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17588,7 +17630,7 @@ func (c *Client) sendGetSpeciesBuild(ctx context.Context, params GetSpeciesBuild
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17862,7 +17904,7 @@ func (c *Client) sendGetSpellBuild(ctx context.Context, params GetSpellBuildPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -17997,7 +18039,7 @@ func (c *Client) sendGetSpellcasting(ctx context.Context, params GetSpellcasting
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -18019,7 +18061,7 @@ func (c *Client) sendGetSpellcasting(ctx context.Context, params GetSpellcasting
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -18267,7 +18309,7 @@ func (c *Client) sendGetSubclassBuild(ctx context.Context, params GetSubclassBui
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -18401,7 +18443,7 @@ func (c *Client) sendGetTokenIcon(ctx context.Context, params GetTokenIconParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -18423,7 +18465,7 @@ func (c *Client) sendGetTokenIcon(ctx context.Context, params GetTokenIconParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -18442,6 +18484,20 @@ func (c *Client) sendGetTokenIcon(ctx context.Context, params GetTokenIconParams
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -18672,7 +18728,7 @@ func (c *Client) sendGrantDowntime(ctx context.Context, request *DowntimeGrant, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -18929,7 +18985,7 @@ func (c *Client) sendJoinCampaign(ctx context.Context, request *CharacterJoin, p
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -19067,7 +19123,7 @@ func (c *Client) sendKeepRoll(ctx context.Context, params KeepRollParams) (res K
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -19089,7 +19145,7 @@ func (c *Client) sendKeepRoll(ctx context.Context, params KeepRollParams) (res K
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RollId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -19224,7 +19280,7 @@ func (c *Client) sendLevelUp(ctx context.Context, request *LevelUpRequest, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -19246,7 +19302,7 @@ func (c *Client) sendLevelUp(ctx context.Context, request *LevelUpRequest, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -19385,7 +19441,7 @@ func (c *Client) sendLinkLibraryEntry(ctx context.Context, request *LibraryLinkI
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -19720,7 +19776,7 @@ func (c *Client) sendListActivity(ctx context.Context, params ListActivityParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -19969,7 +20025,7 @@ func (c *Client) sendListCampaignCollections(ctx context.Context, params ListCam
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -20255,7 +20311,7 @@ func (c *Client) sendListCharacterRevisions(ctx context.Context, params ListChar
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -20277,7 +20333,7 @@ func (c *Client) sendListCharacterRevisions(ctx context.Context, params ListChar
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -20412,7 +20468,7 @@ func (c *Client) sendListCharacters(ctx context.Context, params ListCharactersPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -20547,7 +20603,7 @@ func (c *Client) sendListCompanions(ctx context.Context, params ListCompanionsPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -20795,7 +20851,7 @@ func (c *Client) sendListDeletedNpcs(ctx context.Context, params ListDeletedNpcs
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -21157,7 +21213,7 @@ func (c *Client) sendListEncounterChecks(ctx context.Context, params ListEncount
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -21292,7 +21348,7 @@ func (c *Client) sendListEncounterPoolRevisions(ctx context.Context, params List
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -21314,7 +21370,7 @@ func (c *Client) sendListEncounterPoolRevisions(ctx context.Context, params List
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.PoolId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -21449,7 +21505,7 @@ func (c *Client) sendListEncounterPools(ctx context.Context, params ListEncounte
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -21584,7 +21640,7 @@ func (c *Client) sendListEncounterTableRevisions(ctx context.Context, params Lis
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -21606,7 +21662,7 @@ func (c *Client) sendListEncounterTableRevisions(ctx context.Context, params Lis
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.TableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -21741,7 +21797,7 @@ func (c *Client) sendListEncounterTables(ctx context.Context, params ListEncount
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -22177,7 +22233,7 @@ func (c *Client) sendListFactions(ctx context.Context, params ListFactionsParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -22425,7 +22481,7 @@ func (c *Client) sendListInvites(ctx context.Context, params ListInvitesParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -22808,7 +22864,7 @@ func (c *Client) sendListLinkedEntries(ctx context.Context, params ListLinkedEnt
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -22943,7 +22999,7 @@ func (c *Client) sendListLocations(ctx context.Context, params ListLocationsPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -23078,7 +23134,7 @@ func (c *Client) sendListLootTableRevisions(ctx context.Context, params ListLoot
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -23100,7 +23156,7 @@ func (c *Client) sendListLootTableRevisions(ctx context.Context, params ListLoot
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.LootTableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -23235,7 +23291,7 @@ func (c *Client) sendListLootTables(ctx context.Context, params ListLootTablesPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -23370,7 +23426,7 @@ func (c *Client) sendListMaps(ctx context.Context, params ListMapsParams) (res L
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -23640,7 +23696,7 @@ func (c *Client) sendListMessages(ctx context.Context, params ListMessagesParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ConversationId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24135,7 +24191,7 @@ func (c *Client) sendListNpcRevisions(ctx context.Context, params ListNpcRevisio
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24157,7 +24213,7 @@ func (c *Client) sendListNpcRevisions(ctx context.Context, params ListNpcRevisio
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NpcId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24292,7 +24348,7 @@ func (c *Client) sendListNpcs(ctx context.Context, params ListNpcsParams) (res L
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24543,7 +24599,7 @@ func (c *Client) sendListProposals(ctx context.Context, params ListProposalsPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24791,7 +24847,7 @@ func (c *Client) sendListRetrainChoices(ctx context.Context, params ListRetrainC
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24813,7 +24869,7 @@ func (c *Client) sendListRetrainChoices(ctx context.Context, params ListRetrainC
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24948,7 +25004,7 @@ func (c *Client) sendListRetrains(ctx context.Context, params ListRetrainsParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -24970,7 +25026,7 @@ func (c *Client) sendListRetrains(ctx context.Context, params ListRetrainsParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -25105,7 +25161,7 @@ func (c *Client) sendListRolls(ctx context.Context, params ListRollsParams) (res
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -25262,7 +25318,7 @@ func (c *Client) sendListRuleHooks(ctx context.Context, params ListRuleHooksPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -25398,7 +25454,7 @@ func (c *Client) sendListRuleVariants(ctx context.Context, params ListRuleVarian
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -25533,7 +25589,7 @@ func (c *Client) sendListSessions(ctx context.Context, params ListSessionsParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -25668,7 +25724,7 @@ func (c *Client) sendListSettlementRevisions(ctx context.Context, params ListSet
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -25690,7 +25746,7 @@ func (c *Client) sendListSettlementRevisions(ctx context.Context, params ListSet
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SettlementId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -25825,7 +25881,7 @@ func (c *Client) sendListSettlements(ctx context.Context, params ListSettlements
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -26322,7 +26378,7 @@ func (c *Client) sendListShopRevisions(ctx context.Context, params ListShopRevis
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -26344,7 +26400,7 @@ func (c *Client) sendListShopRevisions(ctx context.Context, params ListShopRevis
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ShopId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -26479,7 +26535,7 @@ func (c *Client) sendListShops(ctx context.Context, params ListShopsParams) (res
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -26921,7 +26977,7 @@ func (c *Client) sendListTracks(ctx context.Context, params ListTracksParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27058,7 +27114,7 @@ func (c *Client) sendListVehicles(ctx context.Context, params ListVehiclesParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27194,7 +27250,7 @@ func (c *Client) sendMoveItem(ctx context.Context, request *InventoryMove, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27216,7 +27272,7 @@ func (c *Client) sendMoveItem(ctx context.Context, request *InventoryMove, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27355,7 +27411,7 @@ func (c *Client) sendPassInspiration(ctx context.Context, request *InspirationPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27377,7 +27433,7 @@ func (c *Client) sendPassInspiration(ctx context.Context, request *InspirationPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27600,7 +27656,7 @@ func (c *Client) sendPinLibraryRevision(ctx context.Context, request *LibraryPin
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27622,7 +27678,7 @@ func (c *Client) sendPinLibraryRevision(ctx context.Context, request *LibraryPin
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27761,7 +27817,7 @@ func (c *Client) sendPlanLevelUp(ctx context.Context, params PlanLevelUpParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27783,7 +27839,7 @@ func (c *Client) sendPlanLevelUp(ctx context.Context, params PlanLevelUpParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27962,7 +28018,7 @@ func (c *Client) sendPostVehicleCrew(ctx context.Context, request *VehicleCrew, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -27984,7 +28040,7 @@ func (c *Client) sendPostVehicleCrew(ctx context.Context, request *VehicleCrew, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.VehicleId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -28006,7 +28062,7 @@ func (c *Client) sendPostVehicleCrew(ctx context.Context, request *VehicleCrew, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.StationId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -28143,7 +28199,7 @@ func (c *Client) sendPrepareSpells(ctx context.Context, request *SpellPreparatio
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -28165,7 +28221,7 @@ func (c *Client) sendPrepareSpells(ctx context.Context, request *SpellPreparatio
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -28503,7 +28559,7 @@ func (c *Client) sendPreviewCharacter(ctx context.Context, request *CharacterBui
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30043,7 +30099,7 @@ func (c *Client) sendProposeStandingChange(ctx context.Context, request *Standin
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30065,7 +30121,7 @@ func (c *Client) sendProposeStandingChange(ctx context.Context, request *Standin
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.FactionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30203,7 +30259,7 @@ func (c *Client) sendPublishReleaseNote(ctx context.Context, request *ReleaseNot
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NoteId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30456,7 +30512,7 @@ func (c *Client) sendReadItem(ctx context.Context, request *ItemReading, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30594,7 +30650,7 @@ func (c *Client) sendReadNotification(ctx context.Context, params ReadNotificati
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NotificationId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30729,7 +30785,7 @@ func (c *Client) sendRemoveMember(ctx context.Context, params RemoveMemberParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30751,7 +30807,7 @@ func (c *Client) sendRemoveMember(ctx context.Context, params RemoveMemberParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MemberId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30886,7 +30942,7 @@ func (c *Client) sendRequestRetrain(ctx context.Context, request *RetrainRequest
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -30908,7 +30964,7 @@ func (c *Client) sendRequestRetrain(ctx context.Context, request *RetrainRequest
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31130,7 +31186,7 @@ func (c *Client) sendRerollDie(ctx context.Context, request *RerollIn, params Re
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31152,7 +31208,7 @@ func (c *Client) sendRerollDie(ctx context.Context, request *RerollIn, params Re
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RollId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31291,7 +31347,7 @@ func (c *Client) sendRerollStock(ctx context.Context, params RerollStockParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31313,7 +31369,7 @@ func (c *Client) sendRerollStock(ctx context.Context, params RerollStockParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ShopId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31448,7 +31504,7 @@ func (c *Client) sendResetAccountTwoStep(ctx context.Context, params ResetAccoun
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccountId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31700,7 +31756,7 @@ func (c *Client) sendRestoreEncounterPoolRevision(ctx context.Context, params Re
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31722,7 +31778,7 @@ func (c *Client) sendRestoreEncounterPoolRevision(ctx context.Context, params Re
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.PoolId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31877,7 +31933,7 @@ func (c *Client) sendRestoreEncounterTableRevision(ctx context.Context, params R
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -31899,7 +31955,7 @@ func (c *Client) sendRestoreEncounterTableRevision(ctx context.Context, params R
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.TableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32055,7 +32111,7 @@ func (c *Client) sendRestoreLibraryRevision(ctx context.Context, params RestoreL
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32210,7 +32266,7 @@ func (c *Client) sendRestoreLootTableRevision(ctx context.Context, params Restor
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32232,7 +32288,7 @@ func (c *Client) sendRestoreLootTableRevision(ctx context.Context, params Restor
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.LootTableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32387,7 +32443,7 @@ func (c *Client) sendRestoreNpcRevision(ctx context.Context, params RestoreNpcRe
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32409,7 +32465,7 @@ func (c *Client) sendRestoreNpcRevision(ctx context.Context, params RestoreNpcRe
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NpcId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32564,7 +32620,7 @@ func (c *Client) sendRestoreSettlementRevision(ctx context.Context, params Resto
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32586,7 +32642,7 @@ func (c *Client) sendRestoreSettlementRevision(ctx context.Context, params Resto
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SettlementId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32741,7 +32797,7 @@ func (c *Client) sendRestoreShopRevision(ctx context.Context, params RestoreShop
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32763,7 +32819,7 @@ func (c *Client) sendRestoreShopRevision(ctx context.Context, params RestoreShop
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ShopId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32917,7 +32973,7 @@ func (c *Client) sendResubmitProposal(ctx context.Context, request *ProposalUpda
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -32939,7 +32995,7 @@ func (c *Client) sendResubmitProposal(ctx context.Context, request *ProposalUpda
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ProposalId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33076,7 +33132,7 @@ func (c *Client) sendReviewDiceSet(ctx context.Context, request *DiceSetVerdict,
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33216,7 +33272,7 @@ func (c *Client) sendReviewProposal(ctx context.Context, request *ProposalReview
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33238,7 +33294,7 @@ func (c *Client) sendReviewProposal(ctx context.Context, request *ProposalReview
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ProposalId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33378,7 +33434,7 @@ func (c *Client) sendReviewSharedSubmission(ctx context.Context, request *Shared
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SubmissionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33516,7 +33572,7 @@ func (c *Client) sendRevokeAccessToken(ctx context.Context, params RevokeAccessT
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccessId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33650,7 +33706,7 @@ func (c *Client) sendRevokeInvite(ctx context.Context, params RevokeInviteParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33672,7 +33728,7 @@ func (c *Client) sendRevokeInvite(ctx context.Context, params RevokeInviteParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.InviteId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33806,7 +33862,7 @@ func (c *Client) sendRollCharacterScores(ctx context.Context, params RollCharact
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33941,7 +33997,7 @@ func (c *Client) sendRollRest(ctx context.Context, params RollRestParams) (res R
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -33963,7 +34019,7 @@ func (c *Client) sendRollRest(ctx context.Context, params RollRestParams) (res R
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RollId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -34099,7 +34155,7 @@ func (c *Client) sendSaveBackgroundBuild(ctx context.Context, request *Backgroun
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -34237,7 +34293,7 @@ func (c *Client) sendSaveCharacterDraft(ctx context.Context, request *CharacterD
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -34376,7 +34432,7 @@ func (c *Client) sendSaveClassBuild(ctx context.Context, request *ClassDesign, p
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -34514,7 +34570,7 @@ func (c *Client) sendSaveConditionBuild(ctx context.Context, request *ConditionD
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -34652,7 +34708,7 @@ func (c *Client) sendSaveFeatBuild(ctx context.Context, request *FeatDesign, par
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -34790,7 +34846,7 @@ func (c *Client) sendSaveItemBuild(ctx context.Context, request *ItemDesign, par
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -34928,7 +34984,7 @@ func (c *Client) sendSaveMonsterBuild(ctx context.Context, request *MonsterDesig
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -35066,7 +35122,7 @@ func (c *Client) sendSaveRollTableBuild(ctx context.Context, request *RollTableD
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -35204,7 +35260,7 @@ func (c *Client) sendSaveSpeciesBuild(ctx context.Context, request *SpeciesDesig
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -35342,7 +35398,7 @@ func (c *Client) sendSaveSpellBuild(ctx context.Context, request *SpellDesign, p
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -35480,7 +35536,7 @@ func (c *Client) sendSaveSubclassBuild(ctx context.Context, request *SubclassDes
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -35753,7 +35809,7 @@ func (c *Client) sendSeeReleaseNote(ctx context.Context, params SeeReleaseNotePa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NoteId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -35888,7 +35944,7 @@ func (c *Client) sendSendAdminSignInLink(ctx context.Context, params SendAdminSi
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccountId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36141,7 +36197,7 @@ func (c *Client) sendSendLiveCommand(ctx context.Context, request *LiveCommand, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36163,7 +36219,7 @@ func (c *Client) sendSendLiveCommand(ctx context.Context, request *LiveCommand, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SessionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36301,7 +36357,7 @@ func (c *Client) sendSendMessage(ctx context.Context, request *MessageSend, para
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ConversationId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36439,7 +36495,7 @@ func (c *Client) sendSetAccountDisabled(ctx context.Context, request *Toggle, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccountId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36694,7 +36750,7 @@ func (c *Client) sendSetActionBars(ctx context.Context, request *ActionBarsChang
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36832,7 +36888,7 @@ func (c *Client) sendSetAdminRole(ctx context.Context, request *Toggle, params S
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccountId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36970,7 +37026,7 @@ func (c *Client) sendSetCampaignOverride(ctx context.Context, request *CampaignO
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -36992,7 +37048,7 @@ func (c *Client) sendSetCampaignOverride(ctx context.Context, request *CampaignO
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37131,7 +37187,7 @@ func (c *Client) sendSetDiceSetImage(ctx context.Context, request SetDiceSetImag
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37270,7 +37326,7 @@ func (c *Client) sendSetDie(ctx context.Context, request *DieFill, params SetDie
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37292,7 +37348,7 @@ func (c *Client) sendSetDie(ctx context.Context, request *DieFill, params SetDie
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RollId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37564,7 +37620,7 @@ func (c *Client) sendSetPortrait(ctx context.Context, request SetPortraitReq, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37586,7 +37642,7 @@ func (c *Client) sendSetPortrait(ctx context.Context, request SetPortraitReq, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37725,7 +37781,7 @@ func (c *Client) sendSetRuleVariants(ctx context.Context, request *RuleVariantCh
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37863,7 +37919,7 @@ func (c *Client) sendSetTokenIcon(ctx context.Context, request SetTokenIconReq, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -37885,7 +37941,7 @@ func (c *Client) sendSetTokenIcon(ctx context.Context, request SetTokenIconReq, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -38024,7 +38080,7 @@ func (c *Client) sendShareDiceSet(ctx context.Context, request *DiceSetSharingCh
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DiceSetId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -38463,7 +38519,7 @@ func (c *Client) sendSpendDowntime(ctx context.Context, request *DowntimeActivit
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -38485,7 +38541,7 @@ func (c *Client) sendSpendDowntime(ctx context.Context, request *DowntimeActivit
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -38935,7 +38991,7 @@ func (c *Client) sendStartSession(ctx context.Context, params StartSessionParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39071,7 +39127,7 @@ func (c *Client) sendSwapWeaponSet(ctx context.Context, params SwapWeaponSetPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39093,7 +39149,7 @@ func (c *Client) sendSwapWeaponSet(ctx context.Context, params SwapWeaponSetPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39229,7 +39285,7 @@ func (c *Client) sendSwitchLibraryCollection(ctx context.Context, request *Libra
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39251,7 +39307,7 @@ func (c *Client) sendSwitchLibraryCollection(ctx context.Context, request *Libra
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CollectionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39388,7 +39444,7 @@ func (c *Client) sendTakeFromStash(ctx context.Context, request *InventoryTake, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39410,7 +39466,7 @@ func (c *Client) sendTakeFromStash(ctx context.Context, request *InventoryTake, 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39548,7 +39604,7 @@ func (c *Client) sendUnblock(ctx context.Context, params UnblockParams) (res Unb
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccountId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39684,7 +39740,7 @@ func (c *Client) sendUndoChange(ctx context.Context, params UndoChangeParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39706,7 +39762,7 @@ func (c *Client) sendUndoChange(ctx context.Context, params UndoChangeParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.RevisionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39841,7 +39897,7 @@ func (c *Client) sendUnfriend(ctx context.Context, params UnfriendParams) (res U
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.AccountId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39976,7 +40032,7 @@ func (c *Client) sendUnlinkLibraryEntry(ctx context.Context, params UnlinkLibrar
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -39998,7 +40054,7 @@ func (c *Client) sendUnlinkLibraryEntry(ctx context.Context, params UnlinkLibrar
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40245,7 +40301,7 @@ func (c *Client) sendUnpinLibraryRevision(ctx context.Context, params UnpinLibra
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40267,7 +40323,7 @@ func (c *Client) sendUnpinLibraryRevision(ctx context.Context, params UnpinLibra
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40519,7 +40575,7 @@ func (c *Client) sendUpdateCampaign(ctx context.Context, request *CampaignUpdate
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40656,7 +40712,7 @@ func (c *Client) sendUpdateCharacter(ctx context.Context, request *CharacterEdit
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40678,7 +40734,7 @@ func (c *Client) sendUpdateCharacter(ctx context.Context, request *CharacterEdit
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40816,7 +40872,7 @@ func (c *Client) sendUpdateCompanion(ctx context.Context, request *CompanionInpu
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40838,7 +40894,7 @@ func (c *Client) sendUpdateCompanion(ctx context.Context, request *CompanionInpu
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CompanionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40975,7 +41031,7 @@ func (c *Client) sendUpdateEncounterPool(ctx context.Context, request *Encounter
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -40997,7 +41053,7 @@ func (c *Client) sendUpdateEncounterPool(ctx context.Context, request *Encounter
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.PoolId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41134,7 +41190,7 @@ func (c *Client) sendUpdateEncounterTable(ctx context.Context, request *Encounte
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41156,7 +41212,7 @@ func (c *Client) sendUpdateEncounterTable(ctx context.Context, request *Encounte
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.TableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41294,7 +41350,7 @@ func (c *Client) sendUpdateFaction(ctx context.Context, request *FactionInput, p
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41316,7 +41372,7 @@ func (c *Client) sendUpdateFaction(ctx context.Context, request *FactionInput, p
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.FactionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41454,7 +41510,7 @@ func (c *Client) sendUpdateLibraryCollection(ctx context.Context, request *Libra
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CollectionId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41592,7 +41648,7 @@ func (c *Client) sendUpdateLibraryEntry(ctx context.Context, request *LibraryEnt
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.EntryId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41729,7 +41785,7 @@ func (c *Client) sendUpdateLootTable(ctx context.Context, request *LootTableInpu
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41751,7 +41807,7 @@ func (c *Client) sendUpdateLootTable(ctx context.Context, request *LootTableInpu
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.LootTableId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41888,7 +41944,7 @@ func (c *Client) sendUpdateLore(ctx context.Context, request *LoreInput, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -41910,7 +41966,7 @@ func (c *Client) sendUpdateLore(ctx context.Context, request *LoreInput, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.LoreId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42047,7 +42103,7 @@ func (c *Client) sendUpdateMap(ctx context.Context, request *MapEdit, params Upd
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42069,7 +42125,7 @@ func (c *Client) sendUpdateMap(ctx context.Context, request *MapEdit, params Upd
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MapId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42206,7 +42262,7 @@ func (c *Client) sendUpdateMember(ctx context.Context, request *MemberUpdate, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42228,7 +42284,7 @@ func (c *Client) sendUpdateMember(ctx context.Context, request *MemberUpdate, pa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MemberId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42365,7 +42421,7 @@ func (c *Client) sendUpdateMyCharacter(ctx context.Context, request *OwnedCharac
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42502,7 +42558,7 @@ func (c *Client) sendUpdateNpc(ctx context.Context, request *NpcInput, params Up
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42524,7 +42580,7 @@ func (c *Client) sendUpdateNpc(ctx context.Context, request *NpcInput, params Up
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.NpcId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42661,7 +42717,7 @@ func (c *Client) sendUpdateQuest(ctx context.Context, request *QuestInput, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42683,7 +42739,7 @@ func (c *Client) sendUpdateQuest(ctx context.Context, request *QuestInput, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.QuestId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42820,7 +42876,7 @@ func (c *Client) sendUpdateSettlement(ctx context.Context, request *SettlementIn
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42842,7 +42898,7 @@ func (c *Client) sendUpdateSettlement(ctx context.Context, request *SettlementIn
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.SettlementId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -42979,7 +43035,7 @@ func (c *Client) sendUpdateShop(ctx context.Context, request *ShopInput, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -43001,7 +43057,7 @@ func (c *Client) sendUpdateShop(ctx context.Context, request *ShopInput, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ShopId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -43139,7 +43195,7 @@ func (c *Client) sendUploadMap(ctx context.Context, request UploadMapReq, params
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -43312,7 +43368,7 @@ func (c *Client) sendUseDefaultWorld(ctx context.Context, params UseDefaultWorld
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -43448,7 +43504,7 @@ func (c *Client) sendUseItem(ctx context.Context, request *InventoryUse, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CampaignId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -43470,7 +43526,7 @@ func (c *Client) sendUseItem(ctx context.Context, request *InventoryUse, params 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.CharacterId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
