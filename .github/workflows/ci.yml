@@ -431,7 +431,7 @@ jobs:
             api/bin/grimoire serve > /tmp/api.log 2>&1 &
           GRIMOIRE_API_ORIGIN=http://localhost:18765 pnpm --filter @grimoire/web preview --host 127.0.0.1 > /tmp/web.log 2>&1 &
           # The demo build, which demo-axe.spec.ts opens every page of the app on.
-          pnpm --filter @grimoire/web exec vite preview --outDir dist-demo --port 4174 --strictPort --host 127.0.0.1 > /tmp/demo.log 2>&1 &
+          pnpm --filter @grimoire/web exec vite preview --mode demo --port 4174 --strictPort --host 127.0.0.1 > /tmp/demo.log 2>&1 &
           up() { node -e 'fetch(process.argv[1]).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))' "$1"; }
           for _ in $(seq 1 60); do
             if up "$OIDC_ISSUER/.well-known/openid-configuration" && up http://127.0.0.1:18765/readyz && up http://127.0.0.1:4173 && up http://127.0.0.1:4174; then exit 0; fi
