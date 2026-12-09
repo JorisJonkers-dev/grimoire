@@ -259,3 +259,51 @@ func TestDesignsAtTheirLimitsAndExactEstimates(t *testing.T) {
 		t.Errorf("a modifier of 0 reads +0:\n%s", lines)
 	}
 }
+
+func TestLegendaryActionsAndActionTextAtTheirLimits(t *testing.T) {
+	t.Parallel()
+	for _, n := range []int{1, 10} {
+		d := bogKing()
+		d.Legendary.Actions = nil
+		for range n {
+			d.Legendary.Actions = append(d.Legendary.Actions, monsterbuild.LegendaryAction{Name: "Sink", Cost: 1, Text: "It sinks."})
+		}
+		if err := monsterbuild.Check(d); err != nil {
+			t.Errorf("%d legendary actions: %v", n, err)
+		}
+	}
+	d := bogKing()
+	d.Actions[0].Text = strings.Repeat("x", 2000)
+	if err := monsterbuild.Check(d); err != nil {
+		t.Errorf("2000 characters of action text: %v", err)
+	}
+}
+
+// A creature with 15 hit points has a defence of exactly 1, each point of AC moves it a quarter, and a
+// 1d2 save that recharges adds exactly an eighth, so these land on each fractional Challenge's edge.
+func TestAnEstimateOnAnEdgeTakesTheHigherChallenge(t *testing.T) {
+	t.Parallel()
+	spit := monsterbuild.Action{Name: "Spit", Kind: "save", SaveAbility: "dexterity", DC: 13, Damage: "1d2", DamageType: "acid", Recharge: 5}
+	shriek := monsterbuild.Action{Name: "Shriek", Kind: "special", Text: "It shrieks."}
+	for want, edge := range map[string]struct {
+		ac     int
+		action monsterbuild.Action
+	}{
+		"1/8": {9, spit},
+		"1/4": {10, spit},
+		"1/2": {12, shriek},
+		"1":   {15, shriek},
+	} {
+		t.Run(want, func(t *testing.T) {
+			t.Parallel()
+			d := monsterbuild.Design{
+				Size: "small", CreatureType: "beast", AC: edge.ac, HP: 15, SpeedFt: 30,
+				Abilities: map[string]int{"strength": 10, "dexterity": 10, "constitution": 10, "intelligence": 10, "wisdom": 10, "charisma": 10},
+				Actions:   []monsterbuild.Action{edge.action},
+			}
+			if got := monsterbuild.Estimate(monsterbuild.Compile("x", "X", d)); got != want {
+				t.Errorf("estimate = %s, want %s", got, want)
+			}
+		})
+	}
+}

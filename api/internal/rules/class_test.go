@@ -110,6 +110,13 @@ func TestASpellCostsThePointsItsLevelDoes(t *testing.T) {
 	}
 }
 
+func TestAFirstLevelSpellHasAPointCost(t *testing.T) {
+	t.Parallel()
+	if cost, err := rules.PointCost(runeweaver(), 5, 1); err != nil || cost < 1 {
+		t.Fatalf("cost = %d %v", cost, err)
+	}
+}
+
 func TestACantripOrASpellAboveTheMaxLevelHasNoPointCost(t *testing.T) {
 	t.Parallel()
 	for _, spell := range []int{0, 4} {

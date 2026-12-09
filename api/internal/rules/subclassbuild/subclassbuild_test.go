@@ -2,6 +2,7 @@ package subclassbuild_test
 
 import (
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -175,5 +176,61 @@ func TestDesignsAtTheLimits(t *testing.T) {
 	d.Choices[0].Count = 2
 	if err := subclassbuild.Check(d, classes); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestEveryBoundIsInclusive(t *testing.T) {
+	t.Parallel()
+	feature := func(i int) subclassbuild.Feature {
+		return subclassbuild.Feature{Level: 3, Name: "Feature " + strconv.Itoa(i)}
+	}
+	resource := func(i int) subclassbuild.Resource {
+		return subclassbuild.Resource{Key: "r" + strconv.Itoa(i), Name: "Resource", Basis: subclassbuild.Proficiency, FromLevel: 1, Recharge: "long_rest"}
+	}
+	choice := func(i int) subclassbuild.Choice {
+		return subclassbuild.Choice{Level: 3, Name: "Choice " + strconv.Itoa(i), Count: 1, Options: []string{"A", "B"}}
+	}
+	for name, change := range map[string]func(*subclassbuild.Design){
+		"40 features": func(d *subclassbuild.Design) {
+			for i := len(d.Features); i < 40; i++ {
+				d.Features = append(d.Features, feature(i))
+			}
+		},
+		"10 Resources": func(d *subclassbuild.Design) {
+			for i := len(d.Resources); i < 10; i++ {
+				d.Resources = append(d.Resources, resource(i))
+			}
+		},
+		"10 choices": func(d *subclassbuild.Design) {
+			for i := len(d.Choices); i < 10; i++ {
+				d.Choices = append(d.Choices, choice(i))
+			}
+		},
+		"a feature at level 1":     func(d *subclassbuild.Design) { d.Features[0].Level = 1 },
+		"a feature at level 20":    func(d *subclassbuild.Design) { d.Features[0].Level = 20 },
+		"1000 characters of text":  func(d *subclassbuild.Design) { d.Features[0].Text = strings.Repeat("x", 1000) },
+		"1 fixed use":              func(d *subclassbuild.Design) { d.Resources[1].Amount = 1 },
+		"20 fixed uses":            func(d *subclassbuild.Design) { d.Resources[1].Amount = 20 },
+		"1 use per level":          func(d *subclassbuild.Design) { d.Resources[2].Amount = 1 },
+		"10 uses per level":        func(d *subclassbuild.Design) { d.Resources[2].Amount = 10 },
+		"a Resource from level 1":  func(d *subclassbuild.Design) { d.Resources[0].FromLevel = 1 },
+		"a Resource from level 20": func(d *subclassbuild.Design) { d.Resources[0].FromLevel = 20 },
+		"a choice at level 1":      func(d *subclassbuild.Design) { d.Choices[0].Level = 1 },
+		"a choice at level 20":     func(d *subclassbuild.Design) { d.Choices[0].Level = 20 },
+		"20 options": func(d *subclassbuild.Design) {
+			d.Choices[0].Options = nil
+			for i := range 20 {
+				d.Choices[0].Options = append(d.Choices[0].Options, "Option "+strconv.Itoa(i))
+			}
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			d := warden()
+			change(&d)
+			if err := subclassbuild.Check(d, classes); err != nil {
+				t.Errorf("%s: %v", name, err)
+			}
+		})
 	}
 }

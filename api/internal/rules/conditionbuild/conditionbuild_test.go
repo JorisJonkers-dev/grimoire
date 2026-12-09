@@ -106,6 +106,23 @@ func TestFrostbiteBuildsIntoAStackingCondition(t *testing.T) {
 
 // A lingering injury is a condition that lasts until its cure: it names the cure, no rest ends it, and
 // it reads back as lingering.
+func TestAStackingConditionMayTakeNothingFromD20TestsOrSpeed(t *testing.T) {
+	t.Parallel()
+	for name, penalty := range map[string]conditionbuild.Penalty{
+		"no D20 penalty":   {D20: 0, SpeedFt: 5},
+		"no Speed penalty": {D20: 1, SpeedFt: 0},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			d := frostbite()
+			d.PerLevel = penalty
+			if err := conditionbuild.Check(d); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}
+
 func TestALingeringInjuryLastsUntilItsCure(t *testing.T) {
 	t.Parallel()
 	d := conditionbuild.Design{

@@ -6,10 +6,11 @@ import (
 	"net/http"
 	"net/url"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/conv"
+	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
@@ -60,7 +61,7 @@ func decodeAcceptFriendRequestParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -142,7 +143,7 @@ func decodeAdjustTrackParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -194,7 +195,7 @@ func decodeAdjustTrackParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -276,7 +277,7 @@ func decodeApproveRetrainParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -328,7 +329,7 @@ func decodeApproveRetrainParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -410,7 +411,7 @@ func decodeCalibrateMapParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -462,7 +463,7 @@ func decodeCalibrateMapParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -535,7 +536,7 @@ func decodeCancelFriendRequestParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -617,7 +618,7 @@ func decodeCastRitualParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -669,7 +670,7 @@ func decodeCastRitualParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -742,7 +743,7 @@ func decodeClearDiceSetImageParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -824,7 +825,7 @@ func decodeClearTokenIconParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -876,7 +877,7 @@ func decodeClearTokenIconParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1039,7 +1040,7 @@ func decodeCopyDiceSetParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1121,7 +1122,7 @@ func decodeCopySpellParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1173,7 +1174,7 @@ func decodeCopySpellParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1246,7 +1247,7 @@ func decodeCreateCharacterParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1319,7 +1320,7 @@ func decodeCreateCompanionParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1392,7 +1393,7 @@ func decodeCreateEncounterPoolParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1465,7 +1466,7 @@ func decodeCreateEncounterTableParams(args [1]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1538,7 +1539,7 @@ func decodeCreateFactionParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1611,7 +1612,7 @@ func decodeCreateInviteParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1684,7 +1685,7 @@ func decodeCreateLootTableParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1757,7 +1758,7 @@ func decodeCreateLoreParams(args [1]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1830,7 +1831,7 @@ func decodeCreateNpcParams(args [1]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1903,7 +1904,7 @@ func decodeCreateProposalParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1976,7 +1977,7 @@ func decodeCreateQuestParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2049,7 +2050,7 @@ func decodeCreateRecipeParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2122,7 +2123,7 @@ func decodeCreateRollParams(args [1]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2195,7 +2196,7 @@ func decodeCreateRuleHookParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2268,7 +2269,7 @@ func decodeCreateSettlementParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2341,7 +2342,7 @@ func decodeCreateShopParams(args [1]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2414,7 +2415,7 @@ func decodeCreateTrackParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2487,7 +2488,7 @@ func decodeCreateVehicleParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2569,7 +2570,7 @@ func decodeDamageVehicleParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2621,7 +2622,7 @@ func decodeDamageVehicleParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2703,7 +2704,7 @@ func decodeDecideStandingChangeParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2755,7 +2756,7 @@ func decodeDecideStandingChangeParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2828,7 +2829,7 @@ func decodeDeclineFriendRequestParams(args [1]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2910,7 +2911,7 @@ func decodeDeclineRetrainParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2962,7 +2963,7 @@ func decodeDeclineRetrainParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3044,7 +3045,7 @@ func decodeDeleteCharacterParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3096,7 +3097,7 @@ func decodeDeleteCharacterParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3178,7 +3179,7 @@ func decodeDeleteCompanionParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3230,7 +3231,7 @@ func decodeDeleteCompanionParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3303,7 +3304,7 @@ func decodeDeleteDiceSetParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3385,7 +3386,7 @@ func decodeDeleteEncounterPoolParams(args [2]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3437,7 +3438,7 @@ func decodeDeleteEncounterPoolParams(args [2]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3519,7 +3520,7 @@ func decodeDeleteEncounterTableParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3571,7 +3572,7 @@ func decodeDeleteEncounterTableParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3653,7 +3654,7 @@ func decodeDeleteFactionParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3705,7 +3706,7 @@ func decodeDeleteFactionParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3787,7 +3788,7 @@ func decodeDeleteLootTableParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3839,7 +3840,7 @@ func decodeDeleteLootTableParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3921,7 +3922,7 @@ func decodeDeleteLoreParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3973,7 +3974,7 @@ func decodeDeleteLoreParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4055,7 +4056,7 @@ func decodeDeleteNpcParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4107,7 +4108,7 @@ func decodeDeleteNpcParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4180,7 +4181,7 @@ func decodeDeletePushSubscriptionParams(args [1]string, argsEscaped bool, r *htt
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4262,7 +4263,7 @@ func decodeDeleteQuestParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4314,7 +4315,7 @@ func decodeDeleteQuestParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4396,7 +4397,7 @@ func decodeDeleteRecipeParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4448,7 +4449,7 @@ func decodeDeleteRecipeParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4530,7 +4531,7 @@ func decodeDeleteRuleHookParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4582,7 +4583,7 @@ func decodeDeleteRuleHookParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4664,7 +4665,7 @@ func decodeDeleteSettlementParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4716,7 +4717,7 @@ func decodeDeleteSettlementParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4798,7 +4799,7 @@ func decodeDeleteShopParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4850,7 +4851,7 @@ func decodeDeleteShopParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4932,7 +4933,7 @@ func decodeDeleteTrackParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4984,7 +4985,7 @@ func decodeDeleteTrackParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5066,7 +5067,7 @@ func decodeDeleteVehicleParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5118,7 +5119,7 @@ func decodeDeleteVehicleParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5219,7 +5220,7 @@ func decodeDiffNpcRevisionsParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5271,7 +5272,7 @@ func decodeDiffNpcRevisionsParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5452,7 +5453,7 @@ func decodeDiscardCharacterDraftParams(args [1]string, argsEscaped bool, r *http
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5525,7 +5526,7 @@ func decodeEditDiceSetParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5598,7 +5599,7 @@ func decodeEditReleaseNoteParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5680,7 +5681,7 @@ func decodeEndSessionParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5732,7 +5733,7 @@ func decodeEndSessionParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -5812,7 +5813,7 @@ func decodeExportLibraryParams(args [0]string, argsEscaped bool, r *http.Request
 							return err
 						}
 
-						c, err := conv.ToUUID(val)
+						c, err := conv.ToUUIDOf[uuid.UUID](val)
 						if err != nil {
 							return err
 						}
@@ -5860,7 +5861,7 @@ func decodeExportLibraryParams(args [0]string, argsEscaped bool, r *http.Request
 							return err
 						}
 
-						c, err := conv.ToUUID(val)
+						c, err := conv.ToUUIDOf[uuid.UUID](val)
 						if err != nil {
 							return err
 						}
@@ -6026,7 +6027,7 @@ func decodeGetActionBarsParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6111,7 +6112,7 @@ func decodeGetActionLogParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6255,7 +6256,7 @@ func decodeGetAdminAccountParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6418,7 +6419,7 @@ func decodeGetBackgroundBuildParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6618,7 +6619,7 @@ func decodeGetBuilderOptionsParams(args [0]string, argsEscaped bool, r *http.Req
 							return err
 						}
 
-						c, err := conv.ToUUID(val)
+						c, err := conv.ToUUIDOf[uuid.UUID](val)
 						if err != nil {
 							return err
 						}
@@ -6694,7 +6695,7 @@ func decodeGetCampaignParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6776,7 +6777,7 @@ func decodeGetCharacterParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6828,7 +6829,7 @@ func decodeGetCharacterParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6901,7 +6902,7 @@ func decodeGetCharacterDraftParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -6974,7 +6975,7 @@ func decodeGetClassBuildParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7127,7 +7128,7 @@ func decodeGetConditionBuildParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7162,6 +7163,8 @@ type GetDiceSetImageParams struct {
 	DiceSetId ID
 	// The SHA-256 of the picture that is wanted.
 	V OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetDiceSetImageParams(packed middleware.Parameters) (params GetDiceSetImageParams) {
@@ -7181,11 +7184,21 @@ func unpackGetDiceSetImageParams(packed middleware.Parameters) (params GetDiceSe
 			params.V = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetDiceSetImageParams(args [1]string, argsEscaped bool, r *http.Request) (params GetDiceSetImageParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: diceSetId.
 	if err := func() error {
 		param := args[0]
@@ -7212,7 +7225,7 @@ func decodeGetDiceSetImageParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7306,6 +7319,27 @@ func decodeGetDiceSetImageParams(args [1]string, argsEscaped bool, r *http.Reque
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -7353,7 +7387,7 @@ func decodeGetDowntimeParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7715,7 +7749,7 @@ func decodeGetFeatBuildParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7797,7 +7831,7 @@ func decodeGetInventoryParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7849,7 +7883,7 @@ func decodeGetInventoryParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7922,7 +7956,7 @@ func decodeGetItemBuildParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -7995,7 +8029,7 @@ func decodeGetJournalParams(args [1]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8068,7 +8102,7 @@ func decodeGetLibraryEntryParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8150,7 +8184,7 @@ func decodeGetMapParams(args [2]string, argsEscaped bool, r *http.Request) (para
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8202,7 +8236,7 @@ func decodeGetMapParams(args [2]string, argsEscaped bool, r *http.Request) (para
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8240,6 +8274,8 @@ type GetMapImageParams struct {
 	// Cache-busting version; the picture changes as the party explores, and when it finds or loses the
 	// world map.
 	V OptInt32 `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetMapImageParams(packed middleware.Parameters) (params GetMapImageParams) {
@@ -8266,11 +8302,21 @@ func unpackGetMapImageParams(packed middleware.Parameters) (params GetMapImagePa
 			params.V = v.(OptInt32)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetMapImageParams(args [2]string, argsEscaped bool, r *http.Request) (params GetMapImageParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: campaignId.
 	if err := func() error {
 		param := args[0]
@@ -8297,7 +8343,7 @@ func decodeGetMapImageParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8349,7 +8395,7 @@ func decodeGetMapImageParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8441,6 +8487,27 @@ func decodeGetMapImageParams(args [2]string, argsEscaped bool, r *http.Request) 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -8488,7 +8555,7 @@ func decodeGetMonsterBuildParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8561,7 +8628,7 @@ func decodeGetMyCharacterParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8643,7 +8710,7 @@ func decodeGetNpcParams(args [2]string, argsEscaped bool, r *http.Request) (para
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8695,7 +8762,7 @@ func decodeGetNpcParams(args [2]string, argsEscaped bool, r *http.Request) (para
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8730,6 +8797,8 @@ type GetPortraitParams struct {
 	CampaignId ID
 	// Character id.
 	CharacterId ID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetPortraitParams(packed middleware.Parameters) (params GetPortraitParams) {
@@ -8747,10 +8816,20 @@ func unpackGetPortraitParams(packed middleware.Parameters) (params GetPortraitPa
 		}
 		params.CharacterId = packed[key].(ID)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetPortraitParams(args [2]string, argsEscaped bool, r *http.Request) (params GetPortraitParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: campaignId.
 	if err := func() error {
 		param := args[0]
@@ -8777,7 +8856,7 @@ func decodeGetPortraitParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8829,7 +8908,7 @@ func decodeGetPortraitParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8852,6 +8931,27 @@ func decodeGetPortraitParams(args [2]string, argsEscaped bool, r *http.Request) 
 		return params, &ogenerrors.DecodeParamError{
 			Name: "characterId",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -8911,7 +9011,7 @@ func decodeGetProposalParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -8963,7 +9063,7 @@ func decodeGetProposalParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9045,7 +9145,7 @@ func decodeGetRollParams(args [2]string, argsEscaped bool, r *http.Request) (par
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9097,7 +9197,7 @@ func decodeGetRollParams(args [2]string, argsEscaped bool, r *http.Request) (par
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9170,7 +9270,7 @@ func decodeGetRollTableBuildParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9252,7 +9352,7 @@ func decodeGetSessionParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9304,7 +9404,7 @@ func decodeGetSessionParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9398,7 +9498,7 @@ func decodeGetSessionLogParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9450,7 +9550,7 @@ func decodeGetSessionLogParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9603,7 +9703,7 @@ func decodeGetSessionViewParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9655,7 +9755,7 @@ func decodeGetSessionViewParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -9728,7 +9828,7 @@ func decodeGetSpeciesBuildParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10028,7 +10128,7 @@ func decodeGetSpellBuildParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10110,7 +10210,7 @@ func decodeGetSpellcastingParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10162,7 +10262,7 @@ func decodeGetSpellcastingParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10235,7 +10335,7 @@ func decodeGetSubclassBuildParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10270,6 +10370,8 @@ type GetTokenIconParams struct {
 	CampaignId ID
 	// Character id.
 	CharacterId ID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetTokenIconParams(packed middleware.Parameters) (params GetTokenIconParams) {
@@ -10287,10 +10389,20 @@ func unpackGetTokenIconParams(packed middleware.Parameters) (params GetTokenIcon
 		}
 		params.CharacterId = packed[key].(ID)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetTokenIconParams(args [2]string, argsEscaped bool, r *http.Request) (params GetTokenIconParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: campaignId.
 	if err := func() error {
 		param := args[0]
@@ -10317,7 +10429,7 @@ func decodeGetTokenIconParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10369,7 +10481,7 @@ func decodeGetTokenIconParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10392,6 +10504,27 @@ func decodeGetTokenIconParams(args [2]string, argsEscaped bool, r *http.Request)
 		return params, &ogenerrors.DecodeParamError{
 			Name: "characterId",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -10442,7 +10575,7 @@ func decodeGrantDowntimeParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10515,7 +10648,7 @@ func decodeJoinCampaignParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10597,7 +10730,7 @@ func decodeKeepRollParams(args [2]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10649,7 +10782,7 @@ func decodeKeepRollParams(args [2]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10731,7 +10864,7 @@ func decodeLevelUpParams(args [2]string, argsEscaped bool, r *http.Request) (par
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10783,7 +10916,7 @@ func decodeLevelUpParams(args [2]string, argsEscaped bool, r *http.Request) (par
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10856,7 +10989,7 @@ func decodeLinkLibraryEntryParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -10929,7 +11062,7 @@ func decodeListActivityParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11002,7 +11135,7 @@ func decodeListCampaignCollectionsParams(args [1]string, argsEscaped bool, r *ht
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11258,7 +11391,7 @@ func decodeListCharacterRevisionsParams(args [2]string, argsEscaped bool, r *htt
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11310,7 +11443,7 @@ func decodeListCharacterRevisionsParams(args [2]string, argsEscaped bool, r *htt
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11383,7 +11516,7 @@ func decodeListCharactersParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11456,7 +11589,7 @@ func decodeListCompanionsParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11529,7 +11662,7 @@ func decodeListDeletedNpcsParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11602,7 +11735,7 @@ func decodeListEncounterChecksParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11684,7 +11817,7 @@ func decodeListEncounterPoolRevisionsParams(args [2]string, argsEscaped bool, r 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11736,7 +11869,7 @@ func decodeListEncounterPoolRevisionsParams(args [2]string, argsEscaped bool, r 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11809,7 +11942,7 @@ func decodeListEncounterPoolsParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11891,7 +12024,7 @@ func decodeListEncounterTableRevisionsParams(args [2]string, argsEscaped bool, r
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -11943,7 +12076,7 @@ func decodeListEncounterTableRevisionsParams(args [2]string, argsEscaped bool, r
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -12016,7 +12149,7 @@ func decodeListEncounterTablesParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -12540,7 +12673,7 @@ func decodeListFactionsParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -12613,7 +12746,7 @@ func decodeListInvitesParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -12766,7 +12899,7 @@ func decodeListLinkedEntriesParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -12839,7 +12972,7 @@ func decodeListLocationsParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -12921,7 +13054,7 @@ func decodeListLootTableRevisionsParams(args [2]string, argsEscaped bool, r *htt
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -12973,7 +13106,7 @@ func decodeListLootTableRevisionsParams(args [2]string, argsEscaped bool, r *htt
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13046,7 +13179,7 @@ func decodeListLootTablesParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13119,7 +13252,7 @@ func decodeListMapsParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13296,7 +13429,7 @@ func decodeListMessagesParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13419,7 +13552,7 @@ func decodeListNpcRevisionsParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13471,7 +13604,7 @@ func decodeListNpcRevisionsParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13544,7 +13677,7 @@ func decodeListNpcsParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13617,7 +13750,7 @@ func decodeListProposalsParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13699,7 +13832,7 @@ func decodeListRetrainChoicesParams(args [2]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13751,7 +13884,7 @@ func decodeListRetrainChoicesParams(args [2]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13833,7 +13966,7 @@ func decodeListRetrainsParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13885,7 +14018,7 @@ func decodeListRetrainsParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -13970,7 +14103,7 @@ func decodeListRollsParams(args [1]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14114,7 +14247,7 @@ func decodeListRuleHooksParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14187,7 +14320,7 @@ func decodeListRuleVariantsParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14260,7 +14393,7 @@ func decodeListSessionsParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14342,7 +14475,7 @@ func decodeListSettlementRevisionsParams(args [2]string, argsEscaped bool, r *ht
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14394,7 +14527,7 @@ func decodeListSettlementRevisionsParams(args [2]string, argsEscaped bool, r *ht
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14467,7 +14600,7 @@ func decodeListSettlementsParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14629,7 +14762,7 @@ func decodeListShopRevisionsParams(args [2]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14681,7 +14814,7 @@ func decodeListShopRevisionsParams(args [2]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -14754,7 +14887,7 @@ func decodeListShopsParams(args [1]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15450,7 +15583,7 @@ func decodeListTracksParams(args [1]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15523,7 +15656,7 @@ func decodeListVehiclesParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15605,7 +15738,7 @@ func decodeMoveItemParams(args [2]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15657,7 +15790,7 @@ func decodeMoveItemParams(args [2]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15739,7 +15872,7 @@ func decodePassInspirationParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15791,7 +15924,7 @@ func decodePassInspirationParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15873,7 +16006,7 @@ func decodePinLibraryRevisionParams(args [2]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -15925,7 +16058,7 @@ func decodePinLibraryRevisionParams(args [2]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16030,7 +16163,7 @@ func decodePlanLevelUpParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16082,7 +16215,7 @@ func decodePlanLevelUpParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16299,7 +16432,7 @@ func decodePostVehicleCrewParams(args [3]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16351,7 +16484,7 @@ func decodePostVehicleCrewParams(args [3]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16403,7 +16536,7 @@ func decodePostVehicleCrewParams(args [3]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16485,7 +16618,7 @@ func decodePrepareSpellsParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16537,7 +16670,7 @@ func decodePrepareSpellsParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16610,7 +16743,7 @@ func decodePreviewCharacterParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16692,7 +16825,7 @@ func decodeProposeStandingChangeParams(args [2]string, argsEscaped bool, r *http
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16744,7 +16877,7 @@ func decodeProposeStandingChangeParams(args [2]string, argsEscaped bool, r *http
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16817,7 +16950,7 @@ func decodePublishReleaseNoteParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16890,7 +17023,7 @@ func decodeReadItemParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -16963,7 +17096,7 @@ func decodeReadNotificationParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17045,7 +17178,7 @@ func decodeRemoveMemberParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17097,7 +17230,7 @@ func decodeRemoveMemberParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17179,7 +17312,7 @@ func decodeRequestRetrainParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17231,7 +17364,7 @@ func decodeRequestRetrainParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17313,7 +17446,7 @@ func decodeRerollDieParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17365,7 +17498,7 @@ func decodeRerollDieParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17447,7 +17580,7 @@ func decodeRerollStockParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17499,7 +17632,7 @@ func decodeRerollStockParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17572,7 +17705,7 @@ func decodeResetAccountTwoStepParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17663,7 +17796,7 @@ func decodeRestoreEncounterPoolRevisionParams(args [3]string, argsEscaped bool, 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17715,7 +17848,7 @@ func decodeRestoreEncounterPoolRevisionParams(args [3]string, argsEscaped bool, 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17869,7 +18002,7 @@ func decodeRestoreEncounterTableRevisionParams(args [3]string, argsEscaped bool,
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -17921,7 +18054,7 @@ func decodeRestoreEncounterTableRevisionParams(args [3]string, argsEscaped bool,
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18066,7 +18199,7 @@ func decodeRestoreLibraryRevisionParams(args [2]string, argsEscaped bool, r *htt
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18220,7 +18353,7 @@ func decodeRestoreLootTableRevisionParams(args [3]string, argsEscaped bool, r *h
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18272,7 +18405,7 @@ func decodeRestoreLootTableRevisionParams(args [3]string, argsEscaped bool, r *h
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18426,7 +18559,7 @@ func decodeRestoreNpcRevisionParams(args [3]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18478,7 +18611,7 @@ func decodeRestoreNpcRevisionParams(args [3]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18632,7 +18765,7 @@ func decodeRestoreSettlementRevisionParams(args [3]string, argsEscaped bool, r *
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18684,7 +18817,7 @@ func decodeRestoreSettlementRevisionParams(args [3]string, argsEscaped bool, r *
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18838,7 +18971,7 @@ func decodeRestoreShopRevisionParams(args [3]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -18890,7 +19023,7 @@ func decodeRestoreShopRevisionParams(args [3]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19035,7 +19168,7 @@ func decodeResubmitProposalParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19087,7 +19220,7 @@ func decodeResubmitProposalParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19160,7 +19293,7 @@ func decodeReviewDiceSetParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19242,7 +19375,7 @@ func decodeReviewProposalParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19294,7 +19427,7 @@ func decodeReviewProposalParams(args [2]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19367,7 +19500,7 @@ func decodeReviewSharedSubmissionParams(args [1]string, argsEscaped bool, r *htt
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19440,7 +19573,7 @@ func decodeRevokeAccessTokenParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19522,7 +19655,7 @@ func decodeRevokeInviteParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19574,7 +19707,7 @@ func decodeRevokeInviteParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19647,7 +19780,7 @@ func decodeRollCharacterScoresParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19729,7 +19862,7 @@ func decodeRollRestParams(args [2]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19781,7 +19914,7 @@ func decodeRollRestParams(args [2]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19854,7 +19987,7 @@ func decodeSaveBackgroundBuildParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -19927,7 +20060,7 @@ func decodeSaveCharacterDraftParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20000,7 +20133,7 @@ func decodeSaveClassBuildParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20073,7 +20206,7 @@ func decodeSaveConditionBuildParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20146,7 +20279,7 @@ func decodeSaveFeatBuildParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20219,7 +20352,7 @@ func decodeSaveItemBuildParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20292,7 +20425,7 @@ func decodeSaveMonsterBuildParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20365,7 +20498,7 @@ func decodeSaveRollTableBuildParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20438,7 +20571,7 @@ func decodeSaveSpeciesBuildParams(args [1]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20511,7 +20644,7 @@ func decodeSaveSpellBuildParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20584,7 +20717,7 @@ func decodeSaveSubclassBuildParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20735,7 +20868,7 @@ func decodeSeeReleaseNoteParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20808,7 +20941,7 @@ func decodeSendAdminSignInLinkParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20890,7 +21023,7 @@ func decodeSendLiveCommandParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -20942,7 +21075,7 @@ func decodeSendLiveCommandParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21015,7 +21148,7 @@ func decodeSendMessageParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21088,7 +21221,7 @@ func decodeSetAccountDisabledParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21161,7 +21294,7 @@ func decodeSetActionBarsParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21234,7 +21367,7 @@ func decodeSetAdminRoleParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21316,7 +21449,7 @@ func decodeSetCampaignOverrideParams(args [2]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21368,7 +21501,7 @@ func decodeSetCampaignOverrideParams(args [2]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21441,7 +21574,7 @@ func decodeSetDiceSetImageParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21532,7 +21665,7 @@ func decodeSetDieParams(args [3]string, argsEscaped bool, r *http.Request) (para
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21584,7 +21717,7 @@ func decodeSetDieParams(args [3]string, argsEscaped bool, r *http.Request) (para
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21729,7 +21862,7 @@ func decodeSetPortraitParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21781,7 +21914,7 @@ func decodeSetPortraitParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21854,7 +21987,7 @@ func decodeSetRuleVariantsParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21936,7 +22069,7 @@ func decodeSetTokenIconParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -21988,7 +22121,7 @@ func decodeSetTokenIconParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22061,7 +22194,7 @@ func decodeShareDiceSetParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22233,7 +22366,7 @@ func decodeSpendDowntimeParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22285,7 +22418,7 @@ func decodeSpendDowntimeParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22358,7 +22491,7 @@ func decodeStartSessionParams(args [1]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22440,7 +22573,7 @@ func decodeSwapWeaponSetParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22492,7 +22625,7 @@ func decodeSwapWeaponSetParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22574,7 +22707,7 @@ func decodeSwitchLibraryCollectionParams(args [2]string, argsEscaped bool, r *ht
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22626,7 +22759,7 @@ func decodeSwitchLibraryCollectionParams(args [2]string, argsEscaped bool, r *ht
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22708,7 +22841,7 @@ func decodeTakeFromStashParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22760,7 +22893,7 @@ func decodeTakeFromStashParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22833,7 +22966,7 @@ func decodeUnblockParams(args [1]string, argsEscaped bool, r *http.Request) (par
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22915,7 +23048,7 @@ func decodeUndoChangeParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -22967,7 +23100,7 @@ func decodeUndoChangeParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23040,7 +23173,7 @@ func decodeUnfriendParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23122,7 +23255,7 @@ func decodeUnlinkLibraryEntryParams(args [2]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23174,7 +23307,7 @@ func decodeUnlinkLibraryEntryParams(args [2]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23256,7 +23389,7 @@ func decodeUnpinLibraryRevisionParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23308,7 +23441,7 @@ func decodeUnpinLibraryRevisionParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23381,7 +23514,7 @@ func decodeUpdateCampaignParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23463,7 +23596,7 @@ func decodeUpdateCharacterParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23515,7 +23648,7 @@ func decodeUpdateCharacterParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23597,7 +23730,7 @@ func decodeUpdateCompanionParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23649,7 +23782,7 @@ func decodeUpdateCompanionParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23731,7 +23864,7 @@ func decodeUpdateEncounterPoolParams(args [2]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23783,7 +23916,7 @@ func decodeUpdateEncounterPoolParams(args [2]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23865,7 +23998,7 @@ func decodeUpdateEncounterTableParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23917,7 +24050,7 @@ func decodeUpdateEncounterTableParams(args [2]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -23999,7 +24132,7 @@ func decodeUpdateFactionParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24051,7 +24184,7 @@ func decodeUpdateFactionParams(args [2]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24124,7 +24257,7 @@ func decodeUpdateLibraryCollectionParams(args [1]string, argsEscaped bool, r *ht
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24197,7 +24330,7 @@ func decodeUpdateLibraryEntryParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24279,7 +24412,7 @@ func decodeUpdateLootTableParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24331,7 +24464,7 @@ func decodeUpdateLootTableParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24413,7 +24546,7 @@ func decodeUpdateLoreParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24465,7 +24598,7 @@ func decodeUpdateLoreParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24547,7 +24680,7 @@ func decodeUpdateMapParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24599,7 +24732,7 @@ func decodeUpdateMapParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24681,7 +24814,7 @@ func decodeUpdateMemberParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24733,7 +24866,7 @@ func decodeUpdateMemberParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24806,7 +24939,7 @@ func decodeUpdateMyCharacterParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24888,7 +25021,7 @@ func decodeUpdateNpcParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -24940,7 +25073,7 @@ func decodeUpdateNpcParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25022,7 +25155,7 @@ func decodeUpdateQuestParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25074,7 +25207,7 @@ func decodeUpdateQuestParams(args [2]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25156,7 +25289,7 @@ func decodeUpdateSettlementParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25208,7 +25341,7 @@ func decodeUpdateSettlementParams(args [2]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25290,7 +25423,7 @@ func decodeUpdateShopParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25342,7 +25475,7 @@ func decodeUpdateShopParams(args [2]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25436,7 +25569,7 @@ func decodeUploadMapParams(args [1]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25621,7 +25754,7 @@ func decodeUseDefaultWorldParams(args [1]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25703,7 +25836,7 @@ func decodeUseItemParams(args [2]string, argsEscaped bool, r *http.Request) (par
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -25755,7 +25888,7 @@ func decodeUseItemParams(args [2]string, argsEscaped bool, r *http.Request) (par
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}

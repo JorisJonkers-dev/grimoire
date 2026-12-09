@@ -6,10 +6,10 @@ import (
 	"io"
 	"net/url"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 )
 
 // One of the six abilities.

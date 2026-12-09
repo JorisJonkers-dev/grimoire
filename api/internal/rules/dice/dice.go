@@ -137,7 +137,7 @@ func (s Spec) String() string {
 	var b strings.Builder
 	for i, g := range s.Groups {
 		switch {
-		case g.Sign < 0:
+		case g.Sign < 0: //nomutant:conditionals-boundary Sign is only ever +1 or -1
 			b.WriteString("-")
 		case i > 0:
 			b.WriteString("+")

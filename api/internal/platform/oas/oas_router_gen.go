@@ -229,7 +229,7 @@ var (
 		"POST": "Content-Type,X-User-Id",
 	}
 	rn165AllowedHeaders = map[string]string{
-		"GET": "X-User-Id",
+		"GET": "Accept,X-User-Id",
 		"PUT": "Content-Type,X-User-Id",
 	}
 	rn234AllowedHeaders = map[string]string{
@@ -256,7 +256,7 @@ var (
 	}
 	rn29AllowedHeaders = map[string]string{
 		"DELETE": "X-User-Id",
-		"GET":    "X-User-Id",
+		"GET":    "Accept,X-User-Id",
 		"PUT":    "Content-Type,X-User-Id",
 	}
 	rn205AllowedHeaders = map[string]string{
@@ -390,7 +390,7 @@ var (
 		"POST": "Content-Type,X-User-Id",
 	}
 	rn160AllowedHeaders = map[string]string{
-		"GET": "X-User-Id",
+		"GET": "Accept,X-User-Id",
 	}
 	rn287AllowedHeaders = map[string]string{
 		"DELETE": "X-User-Id",
@@ -615,7 +615,7 @@ var (
 	}
 	rn27AllowedHeaders = map[string]string{
 		"DELETE": "X-User-Id",
-		"GET":    "X-User-Id",
+		"GET":    "Accept,X-User-Id",
 		"PUT":    "Content-Type,X-User-Id",
 	}
 	rn346AllowedHeaders = map[string]string{

@@ -6,10 +6,10 @@ import (
 	"math/bits"
 	"strconv"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/json"
 	"github.com/ogen-go/ogen/validate"
 )
@@ -25743,7 +25743,7 @@ func (s *HookPointSlug) UnmarshalJSON(data []byte) error {
 func (s ID) Encode(e *jx.Encoder) {
 	unwrapped := uuid.UUID(s)
 
-	json.EncodeUUID(e, unwrapped)
+	json.EncodeUUIDOf(e, unwrapped)
 }
 
 // Decode decodes ID from json.
@@ -25753,7 +25753,7 @@ func (s *ID) Decode(d *jx.Decoder) error {
 	}
 	var unwrapped uuid.UUID
 	if err := func() error {
-		v, err := json.DecodeUUID(d)
+		v, err := json.DecodeUUIDOf[uuid.UUID](d)
 		unwrapped = v
 		if err != nil {
 			return err
