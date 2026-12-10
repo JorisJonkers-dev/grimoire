@@ -50,7 +50,7 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: go node pnpm task sqlc actionlint aqua:daveshanley/vacuum
       - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           go: 'false'
@@ -80,7 +80,7 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
       - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           go: 'false'
@@ -168,14 +168,14 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
       - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           go: 'false'
           python: 'false'
           cargo: 'false'
       - name: Set up Gradle with the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+        uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@v1
         with:
           packages-proxy-token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
       - name: Install JS tooling
@@ -331,7 +331,7 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: go node pnpm task
       - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           go: 'false'
@@ -401,7 +401,7 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
       - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           go: 'false'
@@ -470,7 +470,7 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
       - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           go: 'false'
