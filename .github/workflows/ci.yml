@@ -49,13 +49,6 @@ jobs:
           cache: true
           cache_save: ${{ github.event_name == 'push' }}
           install_args: go node pnpm task sqlc actionlint aqua:daveshanley/vacuum
-      - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          go: 'false'
-          python: 'false'
-          cargo: 'false'
       - name: Install JS tooling
         run: task install
       - name: Lint OpenAPI contract
@@ -79,13 +72,6 @@ jobs:
           cache: true
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
-      - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          go: 'false'
-          python: 'false'
-          cargo: 'false'
       - name: Install JS tooling
         run: task install
       - name: Lint web
@@ -167,17 +153,8 @@ jobs:
           cache: true
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
-      - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          go: 'false'
-          python: 'false'
-          cargo: 'false'
-      - name: Set up Gradle with the packages proxy
+      - name: Set up Gradle
         uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@v1
-        with:
-          packages-proxy-token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
       - name: Install JS tooling
         run: task install
       - name: Build the web app
@@ -196,53 +173,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Write packages proxy netrc
-        id: proxy
-        shell: bash
-        # secrets is not usable in a step if:, so opt-in is checked in bash. Pull requests from
-        # forks have no secret and build without the proxy.
-        env:
-          PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-        run: |
-          set -euo pipefail
-
-          if [ -z "$PACKAGES_PROXY_TOKEN" ]; then
-            echo "::warning::PACKAGES_PROXY_TOKEN is not set; packages install without the proxy."
-            exit 0
-          fi
-
-          printf '::add-mask::%s\n' "$PACKAGES_PROXY_TOKEN"
-          umask 077
-          netrc="$RUNNER_TEMP/packages-netrc"
-          {
-            printf 'machine packages.jorisjonkers.dev\n'
-            printf 'login packages\n'
-            printf 'password %s\n' "$PACKAGES_PROXY_TOKEN"
-          } > "$netrc"
-          npmrc="$RUNNER_TEMP/packages-npmrc"
-          {
-            printf 'registry=https://packages.jorisjonkers.dev/npm/\n'
-            printf '//packages.jorisjonkers.dev/npm/:_authToken=%s\n' "$PACKAGES_PROXY_TOKEN"
-            printf '@jorisjonkers-dev:registry=https://npm.pkg.github.com\n'
-          } > "$npmrc"
-          {
-            printf 'netrc=%s\n' "$netrc"
-            printf 'npmrc=%s\n' "$npmrc"
-            printf 'enabled=true\n'
-          } >> "$GITHUB_OUTPUT"
       - name: Build the ${{ matrix.target }} stage
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           target: ${{ matrix.target }}
           push: false
-          build-args: |
-            ${{ steps.proxy.outputs.enabled == 'true' && 'GOPROXY=https://packages.jorisjonkers.dev/go' || '' }}
-            ${{ steps.proxy.outputs.enabled == 'true' && 'PIP_INDEX_URL=https://packages.jorisjonkers.dev/pypi/simple/' || '' }}
-            ${{ steps.proxy.outputs.enabled == 'true' && 'UV_DEFAULT_INDEX=https://packages.jorisjonkers.dev/pypi/simple/' || '' }}
-          secret-files: |
-            ${{ steps.proxy.outputs.enabled == 'true' && format('packages-netrc={0}', steps.proxy.outputs.netrc) || '' }}
-            ${{ steps.proxy.outputs.enabled == 'true' && format('packages-npmrc={0}', steps.proxy.outputs.npmrc) || '' }}
           cache-from: type=gha,scope=image-${{ matrix.target }}
           # Only main saves caches; pull requests restore main's and never evict it from the 10 GB.
           cache-to: ${{ github.event_name == 'push' && format('type=gha,mode=max,scope=image-{0}', matrix.target) || '' }}
@@ -255,40 +191,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Write packages proxy netrc
-        id: proxy
-        shell: bash
-        # secrets is not usable in a step if:, so opt-in is checked in bash. Pull requests from
-        # forks have no secret and build without the proxy.
-        env:
-          PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-        run: |
-          set -euo pipefail
-
-          if [ -z "$PACKAGES_PROXY_TOKEN" ]; then
-            echo "::warning::PACKAGES_PROXY_TOKEN is not set; packages install without the proxy."
-            exit 0
-          fi
-
-          printf '::add-mask::%s\n' "$PACKAGES_PROXY_TOKEN"
-          umask 077
-          netrc="$RUNNER_TEMP/packages-netrc"
-          {
-            printf 'machine packages.jorisjonkers.dev\n'
-            printf 'login packages\n'
-            printf 'password %s\n' "$PACKAGES_PROXY_TOKEN"
-          } > "$netrc"
-          npmrc="$RUNNER_TEMP/packages-npmrc"
-          {
-            printf 'registry=https://packages.jorisjonkers.dev/npm/\n'
-            printf '//packages.jorisjonkers.dev/npm/:_authToken=%s\n' "$PACKAGES_PROXY_TOKEN"
-            printf '@jorisjonkers-dev:registry=https://npm.pkg.github.com\n'
-          } > "$npmrc"
-          {
-            printf 'netrc=%s\n' "$netrc"
-            printf 'npmrc=%s\n' "$npmrc"
-            printf 'enabled=true\n'
-          } >> "$GITHUB_OUTPUT"
       - name: Build the image from the cached stages
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -297,12 +199,6 @@ jobs:
           tags: grimoire:ci
           build-args: |
             VERSION=ci
-            ${{ steps.proxy.outputs.enabled == 'true' && 'GOPROXY=https://packages.jorisjonkers.dev/go' || '' }}
-            ${{ steps.proxy.outputs.enabled == 'true' && 'PIP_INDEX_URL=https://packages.jorisjonkers.dev/pypi/simple/' || '' }}
-            ${{ steps.proxy.outputs.enabled == 'true' && 'UV_DEFAULT_INDEX=https://packages.jorisjonkers.dev/pypi/simple/' || '' }}
-          secret-files: |
-            ${{ steps.proxy.outputs.enabled == 'true' && format('packages-netrc={0}', steps.proxy.outputs.netrc) || '' }}
-            ${{ steps.proxy.outputs.enabled == 'true' && format('packages-npmrc={0}', steps.proxy.outputs.npmrc) || '' }}
           cache-from: |
             type=gha,scope=image-web
             type=gha,scope=image-api
@@ -330,13 +226,6 @@ jobs:
           cache: true
           cache_save: ${{ github.event_name == 'push' }}
           install_args: go node pnpm task
-      - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          go: 'false'
-          python: 'false'
-          cargo: 'false'
       - name: Install JS tooling
         run: task install
       # Static, so the binaries run in the Playwright image whatever its libc.
@@ -400,13 +289,6 @@ jobs:
           cache: true
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
-      - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          go: 'false'
-          python: 'false'
-          cargo: 'false'
       - name: Install JS tooling
         run: task install
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -469,13 +351,6 @@ jobs:
           cache: true
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
-      - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          go: 'false'
-          python: 'false'
-          cargo: 'false'
       - name: Install JS tooling
         run: task install
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
