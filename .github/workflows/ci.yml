@@ -154,7 +154,7 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
       - name: Set up Gradle
-        uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@v1.1.0
+        uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@v1
       - name: Install JS tooling
         run: task install
       - name: Build the web app
