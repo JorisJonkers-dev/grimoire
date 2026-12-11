@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.1](https://github.com/JorisJonkers-dev/grimoire/compare/v1.7.0...v1.7.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update minor and patch dependencies ([#473](https://github.com/JorisJonkers-dev/grimoire/issues/473)) ([e69f106](https://github.com/JorisJonkers-dev/grimoire/commit/e69f10665fee71773658f2796b864e35184476c3))
+* **deps:** update module golang.org/x/crypto to v0.59.0 [security] ([#489](https://github.com/JorisJonkers-dev/grimoire/issues/489)) ([02dcac9](https://github.com/JorisJonkers-dev/grimoire/commit/02dcac91fdced644a56caf55df2efe3585e07e67))
+
 ## [1.7.0](https://github.com/JorisJonkers-dev/grimoire/compare/v1.6.0...v1.7.0) (2026-11-12)
 
 
