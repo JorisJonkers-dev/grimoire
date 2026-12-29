@@ -54,3 +54,12 @@ func TestAPresetChangesEnemiesHitPointsAndAttacks(t *testing.T) {
 		}
 	}
 }
+
+func TestAPresetWithOneChangeStillPlaysDifferently(t *testing.T) {
+	t.Parallel()
+	for _, p := range []difficulty.Preset{{HPPercent: 100, ToHit: 2}, {HPPercent: 125, ToHit: 0}} {
+		if !p.Changes() {
+			t.Errorf("%+v plays by the rules as written", p)
+		}
+	}
+}

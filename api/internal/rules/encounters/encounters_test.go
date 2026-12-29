@@ -93,6 +93,10 @@ func TestFillSpendsTheBudgetWithinEachMembersLimits(t *testing.T) {
 	if !slices.Equal(exact, []encounters.Pick{{Slug: "goblin", Count: 2}}) {
 		t.Fatalf("a draw that lands exactly on the budget = %v", exact)
 	}
+	paid := []encounters.Member{{Slug: "goblin", XP: 50, Weight: 1, Min: 1, Max: 4}, {Slug: "wolf", XP: 50, Weight: 1, Min: 1, Max: 4}}
+	if got := encounters.Fill(&script{t: t}, 100, paid); !slices.Equal(got, []encounters.Pick{{Slug: "goblin", Count: 1}, {Slug: "wolf", Count: 1}}) {
+		t.Fatalf("minimums that use up the budget = %v", got)
+	}
 	if got := encounters.Fill(&script{t: t}, 0, members[1:]); got != nil {
 		t.Fatalf("nothing fits = %v", got)
 	}

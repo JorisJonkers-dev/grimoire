@@ -51650,7 +51650,7 @@ const (
 	TacticsAuto    Tactics = "auto"
 	TacticsSimple  Tactics = "simple"
 	TacticsCunning Tactics = "cunning"
-	TacticsFalse   Tactics = "false"
+	TacticsOff     Tactics = "off"
 )
 
 // AllValues returns all Tactics values.
@@ -51659,7 +51659,7 @@ func (Tactics) AllValues() []Tactics {
 		TacticsAuto,
 		TacticsSimple,
 		TacticsCunning,
-		TacticsFalse,
+		TacticsOff,
 	}
 }
 
@@ -51672,7 +51672,7 @@ func (s Tactics) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case TacticsCunning:
 		return []byte(s), nil
-	case TacticsFalse:
+	case TacticsOff:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -51691,8 +51691,8 @@ func (s *Tactics) UnmarshalText(data []byte) error {
 	case TacticsCunning:
 		*s = TacticsCunning
 		return nil
-	case TacticsFalse:
-		*s = TacticsFalse
+	case TacticsOff:
+		*s = TacticsOff
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

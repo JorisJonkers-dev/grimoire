@@ -174,6 +174,24 @@ func TestPactSlotsStayApartFromSpellSlots(t *testing.T) {
 	}
 }
 
+func TestLevelsInTwoClassesOfOneCasterKindAddUp(t *testing.T) {
+	t.Parallel()
+	hexer := rules.SRD("warlock")
+	hexer.Slug, hexer.Name = "hb-hexer", "Hexer"
+	for want, classes := range map[string][]rules.ClassLevel{
+		"hit-dice=||||| spell-slots-1=|||| spell-slots-2=||| spell-slots-3=||": {{Class: rules.SRD("wizard"), Level: 3, HitDie: 6}, {Class: rules.SRD("cleric"), Level: 2, HitDie: 8}},
+		"hit-dice=||| spell-slots-2=||":                                        {{Class: rules.SRD("warlock"), Level: 2, HitDie: 8}, {Class: hexer, Level: 1, HitDie: 8}},
+	} {
+		labels := []string{}
+		for _, r := range rules.MulticlassResources(classes) {
+			labels = append(labels, r.Key+"="+strings.Repeat("|", r.Max))
+		}
+		if got := strings.Join(labels, " "); got != want {
+			t.Errorf("resources = %s, want %s", got, want)
+		}
+	}
+}
+
 func TestPactMagicAloneIsShownAsSpellSlots(t *testing.T) {
 	t.Parallel()
 	pactOnly := rules.MulticlassResources([]rules.ClassLevel{{Class: rules.SRD("warlock"), Level: 2, HitDie: 8}, {Class: rules.SRD("fighter"), Level: 1, HitDie: 10}})

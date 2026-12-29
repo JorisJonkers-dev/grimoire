@@ -107,6 +107,9 @@ func TestOriginIncreasesAreTwoAndOneOrThreeOnesOnTheAbilitiesAllowed(t *testing.
 		{rules.Wisdom: 3},
 		{rules.Wisdom: 2, rules.Charisma: 2},
 		{rules.Wisdom: 1, rules.Charisma: 1},
+		{rules.Wisdom: 1},
+		{rules.Wisdom: 3, rules.Charisma: 1},
+		{rules.Intelligence: 1, rules.Wisdom: 1, rules.Charisma: 2},
 		{},
 	} {
 		isViolation(t, rules.ValidateOriginBonuses(bad, allowed), "origin increases")

@@ -307,6 +307,10 @@ func TestThePriceCheck(t *testing.T) {
 	if p := itembuild.Price(potion); p.Points != 2 || !p.Fits {
 		t.Fatalf("a consumable is worth half = %+v", p)
 	}
+	potion.Properties[1].Value = 2
+	if p := itembuild.Price(potion); p.Points != 3 {
+		t.Fatalf("a stronger consumable is worth half too = %+v", p)
+	}
 	cursed := itembuild.Design{Kind: "ring", Rarity: "common", ValueGP: 100, Properties: []itembuild.Property{{Type: "curse", Text: "x"}}}
 	if p := itembuild.Price(cursed); p.Points != 0 || !p.Fits {
 		t.Fatalf("a curse never makes an item worth less than nothing = %+v", p)

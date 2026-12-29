@@ -106,3 +106,15 @@ func TestCarryingCapacityAndCoins(t *testing.T) {
 		t.Error("coins")
 	}
 }
+
+func TestRollKeepsEachKindOfCoinApart(t *testing.T) {
+	two, _ := loot.ParseAmount("2")
+	tables := map[string]loot.Table{"purse": {Rolls: 2, Entries: []loot.Entry{
+		{Weight: 1, Kind: loot.Currency, Coin: "gp", Amount: two},
+		{Weight: 1, Kind: loot.Currency, Coin: "sp", Amount: two},
+	}}}
+	got := loot.Roll(&script{t: t, values: []int{0, 1}}, "purse", tables)
+	if want := []loot.Drop{{Coin: "gp", Count: 2}, {Coin: "sp", Count: 2}}; !slices.Equal(got, want) {
+		t.Fatalf("purse = %+v, want %+v", got, want)
+	}
+}
