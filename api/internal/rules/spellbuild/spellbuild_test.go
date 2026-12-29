@@ -2,6 +2,7 @@ package spellbuild_test
 
 import (
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -275,6 +276,10 @@ func TestTheAreaPreviews(t *testing.T) {
 	ball := spellbuild.Preview(spellbuild.Targeting{Shape: "sphere", SizeFt: 5, RangeFt: 30})
 	if len(ball) != 7 {
 		t.Fatalf("a 5-foot sphere at a point = %v", ball)
+	}
+	away := spellbuild.Preview(spellbuild.Targeting{Shape: "line", SizeFt: 15, RangeFt: 30})
+	if want := hex.Area("line", hex.Coord{}, hex.Coord{}, 15); !slices.Equal(away, want) || slices.Equal(away, line) {
+		t.Fatalf("a line at a point does not head east from the caster = %v, want %v", away, want)
 	}
 	if len(spellbuild.Shapes()) != 8 || len(spellbuild.Triggers()) != 5 {
 		t.Fatal("the builder's lists")

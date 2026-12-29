@@ -67,6 +67,7 @@ func TestAnAttacksAverageDamageIsItsDiceAverageAndBonusNeverBelowZero(t *testing
 		{guides.Attack{Dice: "1d6", Bonus: 2}, 5.5},
 		{guides.Attack{Dice: "2d6", Bonus: 3}, 10},
 		{guides.Attack{Dice: "1d8"}, 4.5},
+		{guides.Attack{Dice: "2d6+1d4"}, 9.5},
 		{guides.Attack{Dice: "2d10", Bonus: 5, ExtraDice: "2d6"}, 23},
 		{guides.Attack{Bonus: 1}, 1},
 		{guides.Attack{Dice: "1d4", Bonus: -1}, 1.5},

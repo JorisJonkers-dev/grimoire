@@ -71,6 +71,7 @@ func TestCoinsSplitExactlyDownToCopper(t *testing.T) {
 		{map[string]int{"ep": 1}, 2, map[string]int{"sp": 2, "cp": 5}, map[string]int{}},
 		{map[string]int{"ep": 3, "sp": 1}, 2, map[string]int{"ep": 1, "sp": 3}, map[string]int{}},
 		{map[string]int{"cp": 5}, 2, map[string]int{"cp": 2}, map[string]int{"cp": 1}},
+		{map[string]int{"gp": 1, "ep": 1}, 2, map[string]int{"sp": 7, "cp": 5}, map[string]int{}},
 		{map[string]int{"gp": 3, "sp": 1}, 1, map[string]int{"gp": 3, "sp": 1}, map[string]int{}},
 		{map[string]int{"gp": 4}, 0, map[string]int{}, map[string]int{"gp": 4}},
 		{map[string]int{}, 3, map[string]int{}, map[string]int{}},
