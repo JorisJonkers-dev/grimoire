@@ -67,7 +67,6 @@ require (
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/fsnotify/fsnotify v1.9.0 // indirect
-	github.com/ghodss/yaml v1.0.0 // indirect
 	github.com/go-faster/yaml v0.4.6 // indirect
 	github.com/go-gremlins/gremlins v0.9.2 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
@@ -134,5 +133,4 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.15.0 // indirect
 	golang.org/x/tools v0.54.0 // indirect
-	gopkg.in/yaml.v2 v2.4.0 // indirect
 )

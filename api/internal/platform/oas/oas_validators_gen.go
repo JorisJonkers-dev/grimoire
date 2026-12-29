@@ -72565,7 +72565,7 @@ func (s Tactics) Validate() error {
 		return nil
 	case "cunning":
 		return nil
-	case "false":
+	case "off":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
